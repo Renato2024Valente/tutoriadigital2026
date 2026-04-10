@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutoria Digital PEI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="hero-pei">
+    <img src="{{ url_for('static', filename='img/topo-pei.png') }}" alt="Programa Ensino Integral" class="hero-img">
+  </header>
+
+  <main class="container">
+    <section class="topbar">
+      <div>
+        <h1>Tutoria Digital</h1>
+        <p>Modelo Individual e Coletivo com impressão, salvamento local e Nuvem</p>
+      </div>
+      <div class="status-box">
+        <strong>Nuvem-Bicudo:</strong> <span id="mongoStatus">{{ mongo_status }}</span><br>
+        <small>Banco: {{ mongo_db }}</small>
+      </div>
+    </section>
+
+    <section class="tabs">
+      <button class="tab active" data-tab="individual">Tutoria Individual</button>
+      <button class="tab" data-tab="coletiva">Tutoria Coletiva</button>
+      <button class="tab" data-tab="registros">Registros Salvos</button>
+    </section>
+
+    <section id="individual" class="panel active">
+      <div class="sheet-title">FE 1 - Ficha de Evolução da Tutoria Individual</div>
+      <form id="formIndividual" class="form-grid">
+        <div class="field"><label>Nome</label><input name="nome" /></div>
+        <div class="field"><label>Ano / Série / Turma</label><input name="turma" /></div>
+        <div class="field"><label>Tutor</label><input name="tutor" /></div>
+        <div class="field"><label>Últimas atualizações</label><input name="atualizacoes" /></div>
+
+        <div class="section-head">Nível Básico</div>
+        <div class="field full"><label>Dados pessoais</label><textarea name="dados_pessoais"></textarea></div>
+        <div class="field full"><label>Dados da família</label><textarea name="dados_familia"></textarea></div>
+        <div class="field full"><label>Breve histórico do estudante</label><textarea name="historico"></textarea></div>
+        <div class="field full"><label>Breve perfil / características da família</label><textarea name="perfil_familia"></textarea></div>
+        <div class="field full"><label>Sonhos</label><textarea name="sonhos"></textarea></div>
+        <div class="field full"><label>Projeto de Vida</label><textarea name="projeto_vida"></textarea></div>
+
+        <div class="section-head">Nível Avançado</div>
+        <div class="field full"><label>Principais gostos e preferências</label><textarea name="gostos"></textarea></div>
+        <div class="field full"><label>Principais virtudes / características positivas</label><textarea name="virtudes"></textarea></div>
+        <div class="field full"><label>Principais habilidades</label><textarea name="habilidades"></textarea></div>
+        <div class="field full"><label>Três principais pontos positivos atuais</label><textarea name="pontos_positivos"></textarea></div>
+        <div class="field full"><label>O que fazer sobre os pontos positivos</label><textarea name="fazer_positivos"></textarea></div>
+        <div class="field full"><label>Fragilidades / vulnerabilidades</label><textarea name="fragilidades"></textarea></div>
+        <div class="field full"><label>Três principais pontos de atenção</label><textarea name="pontos_atencao"></textarea></div>
+        <div class="field full"><label>O que fazer sobre os pontos de atenção</label><textarea name="fazer_atencao"></textarea></div>
+        <div class="field full"><label>O que NÃO fazer sobre os pontos de atenção</label><textarea name="nao_fazer_atencao"></textarea></div>
+        <div class="field full"><label>Combinados sobre o que fazer e quando fazer</label><textarea name="combinados_fazer"></textarea></div>
+        <div class="field full"><label>Combinados sobre o que NÃO fazer</label><textarea name="combinados_nao_fazer"></textarea></div>
+      </form>
+      <div class="actions">
+        <button onclick="salvarLocal('individual')">Salvar no PC</button>
+        <button onclick="salvarMongo('individual')">Salvar no MongoDB</button>
+        <button onclick="window.print()">Imprimir</button>
+      </div>
+    </section>
+
+    <section id="coletiva" class="panel">
+      <div class="sheet-title">FE 2 - Ficha de Evolução da Tutoria Coletiva</div>
+      <form id="formColetiva" class="form-grid">
+        <div class="field"><label>Nome do Tutor</label><input name="nome_tutor" /></div>
+        <div class="field"><label>Tema da Tutoria Coletiva</label><input name="tema" /></div>
+        <div class="field full"><label>Nomes dos Tutorados</label><textarea name="tutorados"></textarea></div>
+        <div class="field"><label>Nº do encontro</label><input name="encontro" /></div>
+        <div class="field"><label>Objetivo do encontro</label><input name="objetivo" /></div>
+        <div class="field full"><label>1 - Geral: pontos positivos</label><textarea name="geral_positivos"></textarea></div>
+        <div class="field full"><label>2 - Geral: pontos de atenção</label><textarea name="geral_atencao"></textarea></div>
+        <div class="field full"><label>3 - Estudantes destaques</label><textarea name="destaques"></textarea></div>
+        <div class="field full"><label>Constatações / Evidências</label><textarea name="evidencias"></textarea></div>
+        <div class="field full"><label>Observações</label><textarea name="observacoes"></textarea></div>
+      </form>
+      <div class="actions">
+        <button onclick="salvarLocal('coletiva')">Salvar no PC</button>
+        <button onclick="salvarMongo('coletiva')">Salvar no MongoDB</button>
+        <button onclick="window.print()">Imprimir</button>
+      </div>
+    </section>
+
+    <section id="registros" class="panel">
+      <div class="sheet-title">Registros Salvos</div>
+      <div class="actions">
+        <button onclick="listarMongo('individual')">Ver Individuais</button>
+        <button onclick="listarMongo('coletiva')">Ver Coletivas</button>
+      </div>
+      <div id="listaRegistros" class="lista"></div>
+    </section>
+  </main>
+
+  <script>
+    window.APP_CONFIG = {
+      statusUrl: '/api/status',
+      salvarBase: '/api/tutoria'
+    };
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
